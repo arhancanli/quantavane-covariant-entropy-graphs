@@ -1,23 +1,34 @@
 cff-version: 1.2.0
 message: "If you use these results or the programs, please cite them as below."
-title: "A graph model for the time-dependent holographic entropies of three-dimensional vacuum wormholes"
+title: "A graph model for the time-dependent holographic entropies of three-dimensional vacuum wormholes: a second proof"
 authors:
   - family-names: Canli
     given-names: Arhan
     affiliation: Quantavane
     email: arhan@quantavane.com
-date-released: 2026-12-23
-version: "1.0"
+date-released: 2026-12-24
+version: "1.1"
 license:
   - CC-BY-4.0
   - MIT
 repository-code: "https://github.com/arhancanli/quantavane-covariant-entropy-graphs"
 preferred-citation:
   type: article
-  title: "A graph model for the time-dependent holographic entropies of three-dimensional vacuum wormholes"
+  title: "A graph model for the time-dependent holographic entropies of three-dimensional vacuum wormholes: a second proof"
   authors:
     - family-names: Canli
       given-names: Arhan
       affiliation: Quantavane
   year: 2026
   url: "https://github.com/arhancanli/quantavane-covariant-entropy-graphs"
+references:
+  - type: article
+    title: "Covariant holographic entropy inequalities for vacuum rotating wormholes in 2+1 dimensions"
+    authors:
+      - family-names: Mishra
+        given-names: Ansh
+      - family-names: Senthilkumar
+        given-names: Aryan
+    year: 2026
+    url: "https://github.com/anshM123/MAJOR"
+    notes: "The first proof of the main theorem, 15 and 28 November 2026."
