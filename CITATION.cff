@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these results or the programs, please cite them as below."
+title: "A graph model for the time-dependent holographic entropies of three-dimensional vacuum wormholes"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-23
+version: "1.0"
+license:
+  - CC-BY-4.0
+  - MIT
+repository-code: "https://github.com/arhancanli/quantavane-covariant-entropy-graphs"
+preferred-citation:
+  type: article
+  title: "A graph model for the time-dependent holographic entropies of three-dimensional vacuum wormholes"
+  authors:
+    - family-names: Canli
+      given-names: Arhan
+      affiliation: Quantavane
+  year: 2026
+  url: "https://github.com/arhancanli/quantavane-covariant-entropy-graphs"

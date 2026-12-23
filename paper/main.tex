@@ -1,0 +1,502 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{prop}[theorem]{Proposition}\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}\newcommand{\sm}{\setminus}\newcommand{\Ga}{\Gamma}\newcommand{\La}{\Lambda}\newcommand{\Om}{\Omega}\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{[#1]}\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\cG}{\mathcal G}\newcommand{\PSL}{\mathrm{PSL}(2,\RR)}
+\emergencystretch=1.5em
+\title{A graph model for the time-dependent holographic entropies\\of three-dimensional vacuum wormholes}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a static holographic spacetime the entropy of a boundary region is the area of a minimal surface (Ryu and Takayanagi). These entropies obey many inequalities that general quantum states do not obey, such as the monogamy of mutual information. In a time-dependent spacetime the entropy is the area of an extremal surface (Hubeny, Rangamani and Takayanagi, HRT). It is not known in general whether these entropies obey the same inequalities. For three bulk dimensions Czech and Dong gave an argument in 2019 that counts crossings of geodesics in the universal cover. For simply connected bulks it proves all inequalities that have a static proof by a contraction map. For other bulks the counts are infinite, as Grado-White, Grimaldi, Headrick and Hubeny pointed out; they closed this gap for two boundaries and genus zero. We complete the argument for vacuum wormholes with any number $n\ge1$ of asymptotic boundaries and any genus, rotating or not. The spacetimes are globally hyperbolic quotients of anti-de Sitter space with orientable slices and non-extremal ends, without cusps and conical defects. We replace the infinite sums by a measure on the geodesics of one hyperbolic surface that is invariant under the fundamental group (a geodesic current), so that all quantities are finite. For any choice of boundary regions we obtain one finite graph whose minimum cuts are all HRT entropies at once, with cutoffs. So every linear entropy inequality that holds for static states, for any number of regions, holds here. For three-dimensional spacetimes with matter we prove the same statement under stated assumptions. The case of four or more bulk dimensions remains open.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{The question.} Let a quantum state of a holographic theory have a classical bulk dual, and let $A_1,\dots,A_N$ be disjoint regions of the boundary. If the bulk is static, the entropy of a union of regions is, to leading order, the area of the smallest surface that bounds a bulk region together with the given boundary regions, divided by $4G$. This is the formula of Ryu and Takayanagi (RT)~\cite{RT}. The entropies obtained in this way satisfy more inequalities than strong subadditivity. The first one is the monogamy of mutual information~\cite{HHM}
+\begin{equation}\label{mmi}
+S_{AB}+S_{BC}+S_{AC}\ \ge\ S_A+S_B+S_C+S_{ABC}.
+\end{equation}
+There are infinitely many others for growing $N$. Together they define the holographic entropy cone of Bao et al.~\cite{BNOSSW}. The proof of each of them uses that all minimal surfaces lie on one time slice, where they can be cut and glued.
+
+If the bulk depends on time, the minimal surface is replaced by an extremal surface. This is the covariant formula of Hubeny, Rangamani and Takayanagi (HRT)~\cite{HRT}. The surfaces of different regions then do not lie on a common time slice in general. Parts of two surfaces that cross in the static case may be timelike related, and there is no common surface on which to cut and glue. So it is not clear that HRT entropies obey the RT inequalities.
+
+\paragraph{What was known.} Strong subadditivity and monogamy hold for HRT entropies in any dimension if the null energy condition holds, by Wall's maximin method~\cite{W}. Rota and Weinberg found by a numerical search that the direct use of this method, with the inequalities known then, gives nothing beyond these two for five regions~\cite{RW}. Bao and Mezei showed that all static inequalities hold for large regions at late times, where the entropy is given by a membrane model~\cite{BM}.
+
+For three bulk dimensions the strategy of this paper is due to Czech and Dong~\cite{CD}. Whether two geodesics cross is decided by the order of their end points on the boundary. So every inequality can be reduced to strong subadditivity, that is, to a positive density on pairs of boundary points, and the cutting of surfaces can be done in an auxiliary picture that needs no metric. For simply connected bulks this proves all static inequalities that have a proof by a contraction map. Czech and Dong also stated the result for bulks with several boundaries, with an argument that is invariant under the fundamental group in the universal cover. Grado-White, Grimaldi, Headrick and Hubeny~\cite{GGHH1} pointed out that for multiply connected bulks both sides of the inequality in this argument are infinite. They closed this gap for the fundamental group $\mathbb Z$, that is, for two boundaries and genus zero. They also tested the inequalities numerically for rotating wormholes with three boundaries, and for those with one boundary and genus one, and found no violation. The same authors asked whether time-dependent states have a graph model~\cite{GGHH2}. The recent paper~\cite{GH} calls the first question, whether the inequalities hold, an open problem, and names a graph model as a possible way to settle it. For general time-dependent spacetimes a graph model under a geometric condition on the extremal surfaces is the subject of~\cite{Z}.
+
+\paragraph{What is new.} We complete the argument in three bulk dimensions for vacuum wormholes of every orientable topology with at least one boundary. There are three points.
+\begin{itemize}\itemsep1pt
+\item Instead of adding over all images in the universal cover, we use a positive measure on the geodesics of \emph{one} hyperbolic surface that is invariant under the fundamental group, and we count modulo this group. All quantities are then finite.
+\item The method works for the curve systems that occur in the entropy formula. They consist of arcs and closed curves and satisfy a homology condition.
+\item For given regions there is one finite graph, drawn on the surface, whose minimum cuts are all HRT entropies at once.
+\end{itemize}
+We have not found these points in the literature. The other ingredients are known, and we name their sources below.
+
+\paragraph{The result.} We treat all quotients $M$ of three-dimensional anti-de Sitter space of the following kind: a space slice of $M$ is an orientable surface with $n\ge1$ boundary circles and any genus, and both the left-moving and the right-moving holonomy are those of hyperbolic metrics on this surface without cusps. These are global anti-de Sitter space, the non-extremal BTZ black hole~\cite{BTZ,BHTZ}, rotating or not, and the wormholes with several boundaries or with handles behind the horizon~\cite{ABH,B2,BKS}, again rotating or not. The boundary regions are arbitrary finite unions of intervals and full circles on a boundary time slice, which may be curved in time but has no null pieces.
+
+\emph{For each such $M$ and each choice of regions there is one finite graph with nonnegative weights whose minimum cuts are all HRT entropies at once, with cutoffs} (Theorem~\ref{main}). Minimum cuts of graphs obey all static inequalities~\cite{BNOSSW}. So the HRT entropies do as well (Corollary~\ref{cor}). It is not necessary to know the inequalities. (If all static inequalities hold for a given state, then some graph exists by~\cite{BNOSSW}. Theorem~\ref{main} gives an explicit one, and the inequalities follow from it.)
+
+\paragraph{The idea.} We use units with $4G=1$. An HRT curve in these spacetimes is a geodesic. In null coordinates $(x,y)$ on the boundary its length is, up to cutoff terms,
+\begin{equation}\label{sum}
+\log|x-x'|+\log|y-y'| .
+\end{equation}
+The first term is half the length of a geodesic in a hyperbolic surface $X_L$, and the second is half the length of a geodesic in another hyperbolic surface $X_R$. The length of a geodesic in a hyperbolic surface can be written as a count: up to a factor it is the measure of the set of all geodesics that cross it (the formula of Crofton). Two geodesics cross if and only if their end points separate each other on the circle at infinity. So the count needs only the end points. This allows us to move the measure for $X_R$ to the surface $X_L$ and to add the two measures. Now all HRT entropies are minimal lengths of curves on \emph{one} surface, where length means the measure of the geodesics that cross a curve. The usual static argument can be applied on this surface.
+
+The sources of the ingredients are these. The positive density on pairs of end points is the Crofton form of kinematic space~\cite{CLMS}. Czech, Olivas and Wang showed that in vacuum the covariant Crofton form is a sum of a left and a right term~\cite{COW}; kinematic space for wormholes is studied in~\cite{ZC}. The length of a closed geodesic is the mean of its two hyperbolic lengths (Maxfield~\cite{Max}, Glorieux~\cite{Gl1}), and Maxfield also treats the homology condition. Measures on the space of geodesics that are invariant under the fundamental group are the geodesic currents of Bonahon~\cite{Bon}, who writes lengths as intersection numbers. For closed surfaces the mean of two Liouville currents is known to give the lengths in the three-dimensional spacetime~\cite{Gl1,Ou}. That cutting and gluing at a crossing does not increase the intersection number is the smoothing property of currents, see~\cite{MT}.
+
+Figure~\ref{fig:tri} shows what the sum of measures avoids. Three geodesics that cross pairwise form a small triangle. The left-moving and the right-moving triangle can have opposite orientation, although all pairs of geodesics cross in the same way. Then there is no common picture of the two surfaces in which regions can be cut and glued. For the measures this does not matter.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=1.5]
+\newcommand{\geo}[3]{\draw[#3,thick] (#1:1)--(#2:1);}
+\begin{scope}
+\fill[gray!45] (0,0)--(0.1975,0.342)--(-0.1975,0.342)--cycle;
+\draw (0,0) circle (1);
+\geo{20}{160}{blue}\geo{60}{240}{red}\geo{120}{300}{teal}
+\foreach \a/\l in {20/1,60/2,120/3,160/4,240/5,300/6} \node at (\a:1.15) {\small $\l$};
+\node at (0,-1.45) {\small left-moving surface};
+\end{scope}
+\begin{scope}[xshift=3.2cm]
+\fill[gray!45] (0,0)--(0.1975,-0.342)--(-0.1975,-0.342)--cycle;
+\draw (0,0) circle (1);
+\geo{340}{200}{blue}\geo{60}{240}{red}\geo{120}{300}{teal}
+\foreach \a/\l in {340/1,60/2,120/3,200/4,240/5,300/6} \node at (\a:1.15) {\small $\l$};
+\node at (0,-1.45) {\small right-moving surface};
+\end{scope}
+\begin{scope}[xshift=6.4cm]
+\draw (0,0) circle (1);
+\geo{200}{330}{blue}
+\foreach \a/\b in {240/60,275/110,300/35,225/140,255/20} {\draw[gray] (\a:1)--(\b:1);}
+\foreach \a/\b in {75/160,215/320,45/5} {\draw[gray,dashed] (\a:1)--(\b:1);}
+\node at (200:1.15) {\small $p$};\node at (330:1.15) {\small $q$};
+\node at (0,-1.45) {\small counting};
+\end{scope}
+\end{tikzpicture}
+\caption{The hyperbolic plane as a disc, with geodesics as straight lines. Left and middle: three geodesics with the same cyclic order $1,\dots,6$ of their end points on both surfaces. Every pair crosses on both surfaces, but the triangle in the middle is turned over. Right: the length of the geodesic from $p$ to $q$ is, up to cutoff terms, the measure of the geodesics that cross it (full grey lines). These are the geodesics whose end points separate $p$ from $q$. The dashed ones do not count.}\label{fig:tri}
+\end{figure}
+
+\paragraph{What is not proved.} The argument needs that crossing is decided by end points. This is special to three bulk dimensions. In four or more bulk dimensions the question is open, and we prove nothing there. For three-dimensional spacetimes with matter we need assumptions, which are displayed in Section~\ref{matter}. Extremal and massless BTZ ends, cusps, conical defects and non-orientable slices are not treated. All statements are about the leading order in $G$.
+
+\section{Setting}\label{setting}
+
+\subsection{Surfaces and spacetimes}
+Let $\Sigma$ be an oriented compact surface with $n\ge1$ boundary circles and genus $g$, and $\Ga=\pi_1(\Sigma)$. The group $\Ga$ is free; it is trivial if $\Sigma$ is a disc. Let $\rho_L,\rho_R:\Ga\to\PSL$ be the holonomies of two complete hyperbolic structures $X_L,X_R$ on the interior of $\Sigma$, with the same marking and the same orientation, in which every boundary circle of $\Sigma$ corresponds to an end of infinite area (no cusps). So every $\rho_L(g),\rho_R(g)$ with $g\ne1$ is hyperbolic.
+
+The circle $S^1$ is the boundary at infinity of the hyperbolic plane $H^2$. We write a point of $S^1$ as a line in $\RR^2$ spanned by $x_a=(\cos a,\sin a)$, with $a\in\RR/\pi\mathbb Z$. Let $\La_L\subset S^1$ be the limit set of $\rho_L(\Ga)$ and $\Om=S^1\sm\La_L$. If $\Ga$ is trivial then $\Om=S^1$, if $\Ga=\mathbb Z$ then $\La_L$ consists of two points, and otherwise $\La_L$ is a Cantor set. The group acts freely and properly on $\Om$, and $\Om/\rho_L(\Ga)$ is a union of $n$ circles. The surface $X_L$ together with these circles is homeomorphic to $\Sigma$.
+
+Let $\ip{\cdot}{\cdot}$ be the bilinear form on real $2\times2$ matrices with $\ip XX=-\det X$. It has signature $(2,2)$. Anti-de Sitter space with radius one is $\{X:\ip XX=-1\}$, and $(A,B)$ acts by $X\mapsto AXB^{T}$. The boundary points are the matrices of rank one up to scale, $x\,y^{T}$, so the conformal boundary is $S^1\times S^1$, with null coordinates given by the lines of $x$ and $y$. One checks
+\begin{equation}\label{pair}
+\ip{x y^{T}}{x'y'^{T}}=-\tfrac12\,(x\wedge x')(y\wedge y'),\qquad x\wedge x'=x_1x_2'-x_2x_1'.
+\end{equation}
+The limit curve is $\La=\{(s_L,s_R)\}$, where $s_L\mapsto s_R$ is the equivariant order preserving homeomorphism between the limit sets of $\rho_L$ and $\rho_R$. It exists because the markings and orientations agree. Let $E$ be the set of points of anti-de Sitter space that are spacelike to all points of $\La$, and $M=E/\Ga$. For $\Ga$ trivial, $M$ is the universal cover of anti-de Sitter space. These are the globally hyperbolic (in the sense of anti-de Sitter space) vacuum spacetimes with space slice $\Sigma$ studied by Barbot~\cite{B1,B2}, following Mess~\cite{M}. For $\Ga=\mathbb Z$ one gets the BTZ black hole. If $\ell_L,\ell_R$ are the lengths of the closed geodesic on the two sides, then $2\pi r_\pm=\frac12|\ell_L\pm\ell_R|$. The hole rotates if $\ell_L\ne\ell_R$.
+
+\subsection{The boundary time slice as a map of the circle}
+Two nearby boundary points are spacelike if the null coordinates of the second are both larger or both smaller. Let $C$ be an acausal Cauchy slice of the boundary of $M$: one circle on each of the $n$ boundary components. The universal cover of one boundary component is a product of a gap of $\La_L$ and the corresponding gap of $\La_R$. The lift of $C$ in it is the graph of an increasing homeomorphism between these gaps, equivariant under the stabiliser. Together with the map $s_L\mapsto s_R$ of the limit sets this gives a monotone bijection of the circle, so an orientation preserving homeomorphism
+\begin{equation}\label{phi}
+\phi:S^1\to S^1,\qquad \phi(\rho_L(g)s)=\rho_R(g)\phi(s)\quad(g\in\Ga).
+\end{equation}
+The lift of $C$ together with $\La$ is the graph of $\phi$. If $\Ga$ is trivial, the boundary of $M$ is a cylinder, and the acausal circle $C$ is itself the graph of such a map $\phi$. We name a point of this graph by its left coordinate $s\in S^1$. We also write $gs$ for $\rho_L(g)s$.
+
+Let $\hat\phi:\RR\to\RR$ be the lift of $\phi$ to angles, with $\hat\phi(a+\pi)=\hat\phi(a)+\pi$, and put $P_a=x_a\,x_{\hat\phi(a)}^{T}$. Then $P_{a+\pi}=P_a$, so $P_a$ is well defined for $a\in S^1$. For $a\ne b$ let
+\begin{equation}\label{brac}
+\br{ab}:=-\ip{P_a}{P_b}=\tfrac12\sin(b-a)\,\sin(\hat\phi(b)-\hat\phi(a))>0 .
+\end{equation}
+For $g\in\Ga$ the matrices of $\rho_L(g),\rho_R(g)$ map $P_a$ to a multiple of $P_{ga}$. The sign of this factor does not depend on $a$, by continuity. We choose the signs of the two matrices so that the factor is positive. Then
+\begin{equation}\label{E}
+E=\{X:\ip XX=-1,\ \ip X{P_u}<0\ \text{ for all }u\in\La_L\}.
+\end{equation}
+
+\subsection{Regions and entropies}
+Let $p_1,\dots,p_m\in C$ be the end points of the regions (the entangling points). They cut $C$ into arcs and full circles, which are grouped into parties $A_1,\dots,A_N$ and a purifier $O$ (the rest; it may be empty). For a set $J\subset\{A_1,\dots,A_N\}$, $J\neq\emptyset$, let $\partial J$ be the set of the points $p_i$ at which a part of $J$ meets a part that is not in $J$.
+
+A \emph{Cauchy slice} is an acausal Cauchy surface of $M$ with boundary $C$. It is homeomorphic to $\Sigma$. The HRT entropy $S_J$ is the least total length of an extremal curve $\gamma$ in $M$ with the following property: some Cauchy slice contains $\gamma$ and a region $R$ with boundary $\gamma\cup J$. Here $\gamma$ is a union of finitely many disjoint simple components, with one end at each point of $\partial J$ and no other ends. In units $4G=1$ it is an entropy.
+
+The curves that end at the points of $\partial J$ have infinite length and need a cutoff. For each $p$ in the lift of $\{p_1,\dots,p_m\}$ choose a multiple $\hat P_p$ of $P_p$, such that $\Ga$ permutes the $\hat P_p$. This is a choice of a cutoff surface at each $p_i$. The regularised length of a spacelike geodesic from $p$ to $q$ is
+\begin{equation}\label{L}
+L(p,q)=\log\big(-\ip{\hat P_p}{\hat P_q}\big)=\log|x_p\wedge x_q|+\log|y_p\wedge y_q|+c(p)+c(q),\qquad y_p=x_{\hat\phi(p)} .
+\end{equation}
+This is (\ref{sum}), written on the circle. The number $c(p)$ depends on the lift: $c(gp)$ and $c(p)$ differ by the logarithms of the factors by which $g$ scales $x_p$ and $y_p$. This is what makes $L(gp,gq)=L(p,q)$ true. Another choice of the cutoffs adds a constant $\kappa_i$ for every $p_i\in\partial J$ to $S_J$. We keep the regularised $S_J$ and write the constants $\kappa_i$ explicitly. For $p$ in $\Om$ away from the points $p_i$ we choose multiples in the same way when needed.
+
+\subsection{The theorem}
+\begin{theorem}\label{main}
+Let $M$, $C$ and the parties $A_1,\dots,A_N,O$ be as above. There is a number $\kappa_0$ such that for all constants $\kappa_1,\dots,\kappa_m\ge\kappa_0$ there is a finite graph with nonnegative edge weights and with vertices named $A_1,\dots,A_N,O$ among its vertices, such that for every nonempty $J\subset\{A_1,\dots,A_N\}$ the minimum cut that separates $J$ from the other named vertices is
+\[ S_J+\sum_{p_i\in\partial J}\kappa_i . \]
+\end{theorem}
+The graph does not depend on $J$. Large $\kappa_i$ means a small cutoff. If the regions are full boundary circles, there are no points $p_i$ and no cutoffs.
+
+\begin{cor}\label{cor}
+Let $\sum_J a_JS_J\ge0$ be a linear inequality that holds for the RT entropies of all static states, for any number $N$ of parties. Then for all $M$, $C$ and regions as above, and all $\kappa_i\ge\kappa_0$,
+\[ \sum_Ja_J\Big(S_J+\sum_{p_i\in\partial J}\kappa_i\Big)\ge0 . \]
+If the cutoff constants cancel in this sum, then the regularised HRT entropies themselves satisfy $\sum_Ja_JS_J\ge0$.
+\end{cor}
+The cancellation takes place for example in (\ref{mmi}). It does not take place for subadditivity of two regions that touch. Then the inequality is a statement about entropies with sufficiently small cutoffs, and not about the regularised numbers $S_J$.
+
+\section{Proof of Theorem~\ref{main}}\label{proof}
+
+\subsection{The current}
+Let $\cG$ be the set of unordered pairs of different points of $S^1$. This is the set of geodesics of $H^2$. Two pairs without a common point are \emph{linked} if they separate each other on $S^1$. This means that the two geodesics cross. They cross in at most one point.
+
+For cyclically ordered points $a,b,c,d$ the arcs $[a,b]$ and $[c,d]$ are disjoint, and $[a,b]\times[c,d]$ is a subset of $\cG$, called a box. In an affine coordinate $x$ let $\lambda=dx\,dx'/(x-x')^2$ be the Liouville measure on $\cG$. It is invariant under $\PSL$, and integration gives
+\begin{equation}\label{lam}
+\lambda([a,b]\times[c,d])=\log\frac{|a-c|\,|b-d|}{|b-c|\,|a-d|}>0 .
+\end{equation}
+Define the measure
+\[ \mu(B)=\tfrac12\big(\lambda(B)+\lambda(\phi(B))\big). \]
+It is positive and finite on compact subsets of $\cG$. By (\ref{phi}) it is invariant under $\rho_L(\Ga)$. The differences in (\ref{lam}) may be replaced by the numbers $|x_a\wedge x_c|$ etc., since the scale factors cancel. So (\ref{L}) and (\ref{lam}) give for points of $\Om$
+\begin{equation}\label{box}
+\mu([a,b]\times[c,d])=\tfrac12\big(L(a,c)+L(b,d)-L(b,c)-L(a,d)\big).
+\end{equation}
+The constants $c(\cdot)$ cancel here. We also need two facts:
+\begin{itemize}\itemsep0pt
+\item[(N1)] $\mu(\{s\}\times K)=0$ for $K\subset S^1$ compact with $s\notin K$. This is clear for $\lambda$, and $\phi(\{s\}\times K)=\{\phi(s)\}\times\phi(K)$.
+\item[(N2)] The set of geodesics through a given point $z\in H^2$ has $\mu$-measure zero. It is the set of pairs $(u,\tau(u))$ with a homeomorphism $\tau$ of $S^1$. This is the graph of a continuous function, so $\lambda$ is zero on it. Its image under $\phi$ is the graph of the homeomorphism $\phi\tau\phi^{-1}$, so $\lambda\circ\phi$ is zero on it as well.
+\end{itemize}
+
+The measure of all pairs linked with $(p,q)$ is infinite, because of short geodesics around $p$ and $q$. We remove them as follows. Choose for each $p_i$ and one lift $p$ of it a closed interval $I_p=[p^-,p^+]\subset\Om$ with $p$ in its interior. Put $I_{gp}=gI_p$. Choose the intervals so small that all of them, for all lifts of all $p_i$, are disjoint. This is possible since $\Ga$ acts freely and properly on $\Om$. A pair is \emph{small} if both of its points lie in the same $I_p$. Let $\mu_0$ be the measure $\mu$ without the small pairs. It is again invariant under $\rho_L(\Ga)$. Put
+\begin{equation}\label{e}
+e(p)=\tfrac12\big(L(p^-,p^+)-L(p^-,p)-L(p,p^+)\big).
+\end{equation}
+All lifts of $p_i$ have the same $e(p)$, and we write $e(p_i)$.
+
+\begin{lemma}\label{six}
+{\rm(a)} Let $p\ne q$ be lifts of entangling points. Then
+\[ \mu_0\{\text{pairs linked with }(p,q)\}=L(p,q)+e(p)+e(q). \]
+{\rm(b)} Let $g\in\Ga$ be primitive, with attracting and repelling fixed points $g^+,g^-$ of $\rho_L(g)$, and let $\ell_L(g),\ell_R(g)$ be the lengths of the closed geodesics of $g$ in $X_L$ and $X_R$. The pairs linked with $(g^-,g^+)$, counted modulo the action of $g$, have $\mu_0$-measure
+\[ L(g):=\tfrac12\big(\ell_L(g)+\ell_R(g)\big). \]
+{\rm(c)} If $I_p$ shrinks to $p$, then $e(p)\to+\infty$.
+\end{lemma}
+\begin{proof}
+(a) The six points $p^-,p,p^+,q^-,q,q^+$ are in this cyclic order. A pair linked with $(p,q)$ has one point in $(p,q)$ and one point in $(q,p)$. The arc from $p$ to $q$ is made of $[p,p^+]$, $[p^+,q^-]$, $[q^-,q]$, and the arc from $q$ to $p$ is made of $[q,q^+]$, $[q^+,p^-]$, $[p^-,p]$. This gives nine boxes. Which linked pairs are small? An interval $I_r$ with $r\ne p,q$ does not contain $p$ or $q$, so it lies on one side and contains no linked pair. In $I_p$ and $I_q$ the linked small pairs are $[p,p^+]\times[p^-,p]$ and $[q^-,q]\times[q,q^+]$. The other seven boxes can be put together to three, up to sets of measure zero by (N1):
+\[ [p,p^+]\times[q,p^-],\qquad [p^+,q^-]\times[q,p],\qquad [q^-,q]\times[q^+,p]. \]
+In each of them the two closed arcs are disjoint. By (\ref{box}) their measures are
+\begin{align*}
+&\tfrac12\big(L(p,q)+L(p^+,p^-)-L(p^+,q)-L(p,p^-)\big),\\
+&\tfrac12\big(L(p^+,q)+L(q^-,p)-L(q^-,q)-L(p^+,p)\big),\\
+&\tfrac12\big(L(q^-,q^+)+L(q,p)-L(q,q^+)-L(q^-,p)\big).
+\end{align*}
+The terms $L(p^+,q)$ and $L(q^-,p)$ cancel in the sum. What remains is
+\[ L(p,q)+\tfrac12\big(L(p^-,p^+)-L(p^-,p)-L(p,p^+)\big)+\tfrac12\big(L(q^-,q^+)-L(q^-,q)-L(q,q^+)\big). \]
+
+(b) Take $s$ in the arc from $g^-$ to $g^+$. A pair linked with $(g^-,g^+)$ has exactly one point $u$ in this arc, and exactly one of the images $g^ku$ lies in $[s,gs)$. So the measure is that of $[s,gs]\times[g^+,g^-]$, by (N1). The fixed points are not in $\Om$, so an interval $I_p$ does not contain them. It lies on one side, and no small pair is linked with $(g^-,g^+)$. By (\ref{lam}), with $w(x)=|x-g^-|/|x-g^+|$,
+\[ \lambda([s,gs]\times[g^+,g^-])=\log\frac{|s-g^+|\,|gs-g^-|}{|gs-g^+|\,|s-g^-|}=\log\frac{w(gs)}{w(s)}=\ell_L(g). \]
+The map $\phi$ sends $g^\pm$ to the fixed points of $\rho_R(g)$ and $gs$ to $\rho_R(g)\phi(s)$, so in the same way $\lambda\circ\phi$ gives $\ell_R(g)$.
+
+(c) By (\ref{L}), $e(p)$ is $-c(p)$ plus half the sum of two terms, one for each side. The left term is, in an affine coordinate and up to a constant, $\log\frac{|p^+-p^-|}{|p-p^-||p^+-p|}=\log\big(\frac1{|p-p^-|}+\frac1{|p^+-p|}\big)$, and this tends to infinity. The right term has the same form.
+\end{proof}
+By (c) and continuity every sufficiently large number is a value of $e(p_i)$ for a suitable interval, separately for each $i$. We fix intervals with $e(p_i)=\kappa_i$. This defines $\kappa_0$.
+
+\subsection{Disjoint curves give spacelike geodesics}
+For $a\ne b$ in $S^1$ the spacelike geodesic of anti-de Sitter space between the boundary points $a$ and $b$ of the graph of $\phi$ consists of the points
+\begin{equation}\label{geo}
+X=\alpha P_a+\beta P_b,\qquad \alpha,\beta>0,\quad 2\alpha\beta\,\br{ab}=1 .
+\end{equation}
+\begin{lemma}\label{space}
+Let $\{a,b\}\neq\{c,d\}$ be two pairs in $\cG$ that are not linked. They may have one common point. Then all points $X$ of the geodesic of $\{a,b\}$ and $Y$ of the geodesic of $\{c,d\}$ satisfy $\ip XY<-1$.
+\end{lemma}
+\begin{proof}
+We can name the points so that $a,b,c,d$ is their cyclic order, where $b=c$ or $d=a$ is allowed, but not both. Let $X=\alpha P_a+\beta P_b$ and $Y=\gamma P_c+\delta P_d$ as in (\ref{geo}). Then
+\begin{equation}\label{four}
+-\ip XY=\alpha\gamma\br{ac}+\alpha\delta\br{ad}+\beta\gamma\br{bc}+\beta\delta\br{bd},\qquad 4\alpha\beta\gamma\delta\,\br{ab}\br{cd}=1 ,
+\end{equation}
+where $\br{ss}=0$. For the numbers $s_{ab}=|\sin(b-a)|$ and points in cyclic order Ptolemy's identity holds: $s_{ac}s_{bd}=s_{ab}s_{cd}+s_{ad}s_{bc}$. The numbers $s'_{ab}=|\sin(\hat\phi(b)-\hat\phi(a))|$ satisfy it as well, since $\phi$ preserves the cyclic order. By the inequality of Cauchy and Schwarz
+\begin{align*}
+2\sqrt{\br{ac}\br{bd}}&=\sqrt{(s_{ab}s_{cd}+s_{ad}s_{bc})(s'_{ab}s'_{cd}+s'_{ad}s'_{bc})}\\
+&\ge\sqrt{s_{ab}s_{cd}s'_{ab}s'_{cd}}+\sqrt{s_{ad}s_{bc}s'_{ad}s'_{bc}}=2\sqrt{\br{ab}\br{cd}}+2\sqrt{\br{ad}\br{bc}} .
+\end{align*}
+The first and the last term of (\ref{four}) together are at least $2\sqrt{\alpha\beta\gamma\delta\,\br{ac}\br{bd}}\geq 1$. If $b=c$ and $a\ne d$, then the second term of (\ref{four}) is positive, so $-\ip XY>1$. If $d=a$ and $b\neq c$, then the third term is positive. If the four points are different, both are positive.
+\end{proof}
+
+We need the causal meaning of this. Let $u_0$ be a point of the graph of $\phi$. The points $X$ of anti-de Sitter space with $\ip X{P_{u_0}}<0$ form a Poincar\'e patch, with metric $(dz^2+dx\,dy)/z^2$, and in it
+\[ -\ip XY=1+\frac{(z-z')^2+(x-x')(y-y')}{2zz'} . \]
+So two points of the patch with $\ip XY<-1$ are spacelike separated, and no causal curve of the patch joins them. If $\Ga$ is not trivial, $E$ lies in such a patch, by (\ref{E}). If $\Ga$ is trivial, take any $u_0$; the patch is the set of points of $M$ that are not causally related to $u_0$, and a causal curve between two of its points does not leave it.
+
+\subsection{HRT entropies as a minimum over curve systems on the surface}
+A \emph{multicurve} $b$ for $J$, written $b\sim J$, is a finite union of disjoint simple arcs and closed curves in $\Sigma$ with the following properties. No closed curve is contractible. The arcs end at points of $\partial J$, and each point of $\partial J$ is an end of exactly one arc. There is a region of $\Sigma$ with boundary $b\cup J$. The empty multicurve is allowed. The weight of $b$ is $L(b)=\sum_cL(c)$, the sum over the components. For an arc, $L(c)=L(p,q)$, where $p,q$ are the ends of a lift of $c$ to the universal cover of $X_L$. For a closed curve, $L(c)=L(g)$, where $g$ is its class. Simple closed curves that are not contractible are primitive.
+
+\begin{lemma}\label{hrt}
+$S_J=\min\{L(b):b\sim J\}$.
+\end{lemma}
+\begin{proof}
+\emph{The minimum exists.} For every number $K$ there are only finitely many homotopy classes of arcs and closed curves with $L\le K$. The left part of $L$ tends to infinity along the classes, because geodesics in $X_L$ between compact pieces of the ends, or closed ones, with bounded length are finite in number. The right part is bounded below for the same reason. There is at least one $b\sim J$, namely curves parallel to $J$. The lengths $L(g)$ have a positive lower bound, so in a multicurve with $L(b)\le K$ the number of closed components is bounded.
+
+\emph{$S_J\ge$ minimum.} Let $\gamma$ be the HRT curve, on a Cauchy slice $\Sigma'$. Then $\Sigma'$ is homeomorphic to $\Sigma$, by a homeomorphism that respects $C$ and the marking. The components of $\gamma$ are spacelike geodesics, disjoint and simple. None is a contractible closed curve, since its lift to anti-de Sitter space would be a closed spacelike geodesic, and there is none. So $\gamma\sim J$. We compare lengths. An arc lifts to a spacelike geodesic with ends $p$ and $q$ on the lift of $C$. There is only one, and its regularised length is $L(p,q)$. A closed component of class $g$ lifts to a spacelike geodesic that is invariant under $g$. Its ends are fixed points of $g$ on $S^1\times S^1$, and the two ends differ in both coordinates. This leaves two geodesics. One joins $(g_L^-,g_R^-)$ and $(g_L^+,g_R^+)$. By (\ref{lam}) and (\ref{box}), or directly from the eigenvalues, $g$ moves its points by $\frac12(\ell_L+\ell_R)=L(g)$. The other one joins $(g_L^+,g_R^-)$ and $(g_L^-,g_R^+)$. By (\ref{pair}) all its points satisfy $\ip X{P_{g^+}}=0$, so it does not lie in $E$. (For BTZ it is the inner horizon.) So the length of $\gamma$ is $L(\gamma)$.
+
+\emph{$S_J\le$ minimum.} Let $b$ have the least weight. If two closed components of $b$ are parallel, we remove two neighbouring parallel components and change the colour of the annulus between them. The result is still a multicurve for $J$, and its weight is smaller, since $L(g)>0$. So $b$ has no parallel closed components. All lifts of components of $b$ to the universal cover are disjoint simple curves with two ends in $S^1$. For an arc the ends are lifts of points of $\partial J$, for a closed curve they are the fixed points $g^\pm$ of an element $g$. Since the lifts are disjoint, these pairs are pairwise not linked. They are different, since each point of $\partial J$ is used once and there are no parallel closed components.
+
+Replace every lift with ends $s,t$ by the spacelike geodesic (\ref{geo}) between the points $s$ and $t$ of the graph of $\phi$. For $u\in S^1$, $\ip X{P_u}=-\alpha\br{su}-\beta\br{tu}<0$. So the geodesic lies in $E$, and it is spacelike to all points of the graph of $\phi$. By Lemma~\ref{space} different geodesics of this family are spacelike to each other. Points of one spacelike geodesic are spacelike to each other as well. The family is invariant under $\Ga$. So its image in $M$ is a finite union $\gamma$ of disjoint simple geodesics, and $\gamma\cup C$ is acausal. Its closure in the conformal completion of $M$ is compact and acausal. A compact acausal set is contained in a Cauchy slice (\cite{HHLR}, Lemma 14). We use this lemma in the conformal completion of $M$; its proof needs only global hyperbolicity. Let $\Sigma'$ be such a slice through $\gamma\cup C$.
+
+It remains to see that $\gamma$ bounds a region with $J$ in $\Sigma'$. The universal cover of $\Sigma'$, with its circle at infinity, is a closed disc, and so is that of $\Sigma$. The lifts of $b$ and the lifts of $\gamma$ are two locally finite families of disjoint arcs in these discs, with the same pairs of end points. The complementary regions of such a family, their neighbours, and the boundary arcs that they touch are determined by the pairs of end points. So there is a $\Ga$-equivariant bijection between the complementary regions of the two families. The region of $\Sigma$ bounded by $b\cup J$ gives a colouring of the complementary regions, and by the bijection the same colouring on $\Sigma'$ defines a region with boundary $\gamma\cup J$. So $\gamma$ is one of the curves in the definition of $S_J$, and its length is $L(b)$ by the first part of the proof.
+\end{proof}
+
+\subsection{The graph}\label{graph}
+From now on we work on the surface $X=X_L$ with its boundary circles $\Om/\rho_L(\Ga)$, which we identify with $C$. For every nonempty $J\subset\{A_1,\dots,A_N\}$ choose a multicurve $b_J$ of least weight in Lemma~\ref{hrt}. It has no parallel closed components. Draw every component as the geodesic of $X$ with the same lifted end points. Then the components are still simple and disjoint, and $b_J\cup J$ still bounds a region $R_J$, by the argument at the end of the last proof.
+
+The geodesics of all $b_J$ together form a finite collection $\mathcal A$ of simple geodesics. Two different ones cross in finitely many points: they cross transversally, and near the boundary of $X$ geodesics with different ends are far from each other, while those with a common end $p_i$ do not cross near $p_i$. The collection $\mathcal A$ cuts $X$ into finitely many \emph{cells}. These are the vertices of the graph.
+
+The crossing points cut the geodesics of $\mathcal A$ into \emph{segments}. A segment runs between two crossing points, or to an end point $p_i$, or it is a full closed geodesic without crossing points. Each segment $e$ has a cell on each side. It is an edge between these two cells. If they are the same cell, we drop it. The weight of the edge is
+\begin{equation}\label{w}
+w(e)=\mu_0\{\text{geodesics of }H^2\text{ that cross a fixed lift of }e\} ,
+\end{equation}
+where for a full closed geodesic $e$ of class $g$ the geodesics are counted modulo $g$. By (N2) it does not matter that a geodesic may pass through the end of a segment. The weights are finite by Lemma~\ref{six}.
+
+Every component $c$ of some $b_J$ is a union of segments. A geodesic of $H^2$ crosses a fixed lift of $c$ at most once, and it does so exactly if its pair is linked with the pair of the lift. So by Lemma~\ref{six}
+\begin{equation}\label{wc}
+\sum_{e\subset c}w(e)=L(c)+\sum_{p\text{ end of }c}e(p) .
+\end{equation}
+
+\emph{The named vertices.} The geodesics of $\mathcal A$ reach the boundary of $X$ only at the points $p_i$. So every arc or circle of $C$ between these points touches exactly one cell. We give this cell the name of the party. No cell gets two names: of two different parties at least one is some $A_j$, and the region $R_{\{A_j\}}$ is a union of cells which touches the arcs of $A_j$ and no other arcs. If a party consists of several arcs or circles, we identify the cells of this party to one vertex. If $O$ is empty, we add an isolated vertex $O$.
+
+\emph{The cut of $R_J$.} The region $R_J$ is a union of cells, and it contains all named cells of $J$ and no others. So it defines a cut of the graph. The edges in the cut are the segments of $b_J$. By (\ref{wc}) the cut has the weight
+\begin{equation}\label{up}
+L(b_J)+\sum_{p_i\in\partial J}e(p_i)=S_J+\sum_{p_i\in\partial J}\kappa_i .
+\end{equation}
+
+\subsection{No cut is cheaper}\label{low}
+Let $U$ be any union of cells that contains the named cells of $J$ and no other named cells. Let $W$ be the weight of its cut. So $W$ is the sum of $w(e)$ over the segments $e$ with $U$ on exactly one side. These segments form the boundary $\partial U$ in $X$. We show
+\begin{equation}\label{lower}
+W\ \ge\ S_J+\sum_{p_i\in\partial J}\kappa_i .
+\end{equation}
+
+\emph{Step 1: one end at each point of $\partial J$, none at the others.} Near $p_i$ the drawing consists of finitely many rays that end at $p_i$. They cut a neighbourhood of $p_i$ into sectors. The first and the last sector touch the two parts of $C$ next to $p_i$. Let $k_i$ be the number of rays that belong to $\partial U$. The membership in $U$ changes at each of them, so $k_i$ is odd if $p_i\in\partial J$, and even otherwise. Fix a lift $p$ of $p_i$. Let $K_\nu=[u_\nu,v_\nu]$, $\nu=1,2,\dots$, be a decreasing sequence of intervals in the interior of $I_p$ with $p$ in the interior of $K_\nu$ and $\bigcap K_\nu=\{p\}$. Let $d_\nu$ be the geodesic from $u_\nu$ to $v_\nu$. For large $\nu$ only the rays that end at $p$ meet the half plane $H_\nu$ that $d_\nu$ cuts off at $p$. We change $U$ inside $H_\nu$ (and its translates) as follows. If $k_i$ is even, all of $H_\nu$ gets the same colour, in $U$ or not in $U$, as the two parts of $C$ next to $p_i$. If $k_i$ is odd, we keep one of the $k_i$ rays. All of $H_\nu$ on one side of this ray gets the colour of the part of $C$ on this side, and the same on the other side. We do this for all $i$. The new boundary consists of parts of the old boundary and of pieces of the geodesics $d_\nu$. A geodesic that crosses $d_\nu$ has exactly one end in $K_\nu\subset I_p$. If it is not small, the other end is not in $I_p$. So the new boundary is crossed by additional $\mu_0$-mass of at most
+\begin{equation}\label{eps}
+\sum_i\mu\big(K_\nu\times\overline{(S^1\sm I_p)}\big)\ \longrightarrow\ \sum_i\mu\big(\{p\}\times\overline{(S^1\sm I_p)}\big)=0\qquad(\nu\to\infty),
+\end{equation}
+by (N1). Here ``mass that crosses a curve'' is counted with multiplicity: a geodesic that crosses twice counts twice.
+
+\emph{Step 2: rounding.} At crossing points several segments of the new boundary may meet. Take a small disc of radius $\delta$ around each such point and remove it from the region (or add it, it does not matter). The new boundary uses pieces of the circle around the disc. A geodesic meets such a circle at most twice, and the $\mu_0$-mass of all geodesics that meet the disc tends to the mass of the geodesics through its centre if $\delta\to0$. This is zero by (N2). In the same way the corners on $d_\nu$ are no problem. After this step the boundary of the region is a finite union of disjoint simple curves: closed curves, and arcs with ends in $\partial J$, with exactly one end at each point of $\partial J$. A contractible closed curve bounds a disc in the interior of $X$. This disc contains only closed contractible curves of the boundary. We remove them, starting with the innermost ones, by changing the colour of the discs. This does not increase the mass that crosses the boundary. What we get is a multicurve $b_\nu\sim J$. The mass that crosses it is at most $W+o(1)$.
+
+\emph{Step 3: straightening.} Let $c$ be a component of $b_\nu$, and let $\tilde c$ be a lift of it to $H^2$. It has two different ends $s,t$ on $S^1$: two lifts $p,q$ of points of $\partial J$, or the fixed points $g^\pm$ if $c$ is a closed curve of class $g$. The curve $\tilde c$ cuts the disc into two parts. If a geodesic has a pair of ends that is linked with $(s,t)$, then its ends lie in different parts, and it must cross $\tilde c$ at least once. So the mass that crosses $c$ is at least the $\mu_0$-measure of the pairs linked with $(s,t)$, modulo $g$ if $c$ is closed. By Lemma~\ref{six} this is $L(c)+\sum_{p\text{ end of }c}e(p)$. The sum over the components, together with Lemma~\ref{hrt}, gives
+\[ W+o(1)\ \ge\ L(b_\nu)+\sum_{p_i\in\partial J}e(p_i)\ \ge\ S_J+\sum_{p_i\in\partial J}\kappa_i . \]
+Now $\nu\to\infty$ gives (\ref{lower}).
+
+By (\ref{up}) and (\ref{lower}) the minimum cut for $J$ is $S_J+\sum_{p_i\in\partial J}\kappa_i$. The graph, the measure $\mu_0$ and the names do not depend on $J$, so this holds for all $J$ at once. This proves Theorem~\ref{main}.\qed
+
+\subsection{Proof of Corollary~\ref{cor}}
+Bao et al.~\cite{BNOSSW} show two things: RT entropies are minimum cuts of graphs, and every graph can be realised by a geometry. We need the second one: for every finite graph with nonnegative weights there is a static state, dual to a geometry with several boundaries, whose RT entropies are the minimum cuts of the graph, up to an overall factor and an error that can be made as small as one likes. A linear homogeneous inequality that holds for all static states therefore holds for the minimum cuts of every graph. We apply it to the graph of Theorem~\ref{main}. This is the first statement. If the constants $\kappa_i$ cancel in the sum, the sum is $\sum_Ja_JS_J$.\qed
+
+\begin{remark}
+(1) If $\rho_L=\rho_R$ and $C$ is the time-symmetric slice, then $\phi$ is the identity, $\mu=\lambda$, and the graph is the usual graph of the static case. (2) The proof uses only formula (\ref{box}), that the measure is positive and invariant, and the properties (N1), (N2). In particular the lengths $w_L\log|x-x'|+w_R\log|y-y'|$ with any weights $w_L,w_R\ge0$, not both zero, also give graphs, if the entropies are defined by the minimum in Lemma~\ref{hrt}. (3) The graph is drawn on the surface $\Sigma$, with the named vertices at its boundary circles.
+\end{remark}
+
+\section{Example: a rotating wormhole with three boundaries}\label{example}
+Let $\Sigma$ be a sphere with three holes. Then $\Ga$ is free with two generators $a,b$, and the boundary circles $1,2,3$ have the classes $a,b,ab$. Take
+\[ \rho_L(a)=\begin{pmatrix}3&-1\\1&0\end{pmatrix},\ \ \rho_L(b)=\begin{pmatrix}0&-2\\[1pt]\frac12&4\end{pmatrix},\qquad
+\rho_R(a)=\begin{pmatrix}5&-1\\1&0\end{pmatrix},\ \ \rho_R(b)=\begin{pmatrix}0&-3\\[1pt]\frac13&3\end{pmatrix}. \]
+The traces of $a,b,ab$ are $3,4,-\frac52$ on the left and $5,3,-\frac{10}3$ on the right. On both sides $a=s_1s_2$, $b=s_2s_3$ and $ab=s_1s_3$, where $s_1,s_2,s_3$ are the reflections of $H^2$ in three geodesics. In the coordinate $x=x_1/x_2$ of the boundary their ends, rounded to two decimals, are $(1.62,\,11.71)$, $(-1.65,\,1.10)$, $(-3.42,\,16.76)$ on the left and $(3.17,\,10.33)$, $(-2.62,\,1.47)$, $(-3.99,\,17.49)$ on the right. The three geodesics are disjoint, and none of them separates the other two. So the three geodesics cut $X_L$ and $X_R$ into two mirror images each, and both are spheres with three holes with the boundary classes $a,b,ab$. The cyclic order of the three geodesics is the same on both sides, so the orientations agree. With $|\mathrm{tr}|=2\cosh(\ell/2)$ one finds
+\begin{center}\small\begin{tabular}{c|cc|cc}
+boundary & $\ell_L$ & $\ell_R$ & $L=\frac12(\ell_L+\ell_R)$ & $2\pi r_-=\frac12|\ell_L-\ell_R|$\\\hline
+1 & $2\log\frac{3+\sqrt5}2=1.9248$ & $2\log\frac{5+\sqrt{21}}2=3.1336$ & $2.5292$ & $0.6044$\\
+2 & $2\log(2+\sqrt3)=2.6339$ & $2\log\frac{3+\sqrt5}2=1.9248$ & $2.2794$ & $0.3545$\\
+3 & $2\log2=1.3863$ & $2\log3=2.1972$ & $\log6=1.7918$ & $0.4055$
+\end{tabular}\end{center}
+All three ends rotate. The only simple closed curves of $\Sigma$ that are not contractible are the three boundary circles. So the entropy of boundary 1 is $\min(L_1,L_2+L_3)$, and similarly for the others. Each $L_i$ is smaller than the sum of the other two, so \emph{the entropies of the three boundaries are $L_1,L_2,L_3$}. The graph for these three parties is a star with three edges of weights $L_1,L_2,L_3$.
+
+\emph{Two intervals.} On boundary 1 we use the position $t\in\RR/\mathbb Z$, for which the null coordinates $\frac1{\ell_L}\log\frac{|x-a^-|}{|x-a^+|}$ and $\frac1{\ell_R}\log\frac{|y-a^-|}{|y-a^+|}$ are both equal to $t$ up to constants. We choose the constants such that on both sides $t=0$ is the end of the common perpendicular of the closed geodesics $1$ and $2$, and $t=\frac12$ is the end of the common perpendicular of $1$ and $3$. This is a slice of constant time. On the circles 2 and 3 of the slice the position is defined in the same way, again with the ends of the common perpendiculars at $0$ and $\frac12$ on both sides. With cutoffs that do not depend on $t$, the regularised length of the geodesic that is homotopic to a piece of boundary 1 of size $\Delta$ is
+\[ F(\Delta)=\log\Big(\frac2{\ell_L}\sinh\frac{\ell_L\Delta}2\Big)+\log\Big(\frac2{\ell_R}\sinh\frac{\ell_R\Delta}2\Big),\qquad \ell_L=1.9248,\ \ell_R=3.1336 . \]
+Let $p_1,\dots,p_4$ be at the positions $-0.44,\,-0.16,\,0.03,\,0.33$. The parties are the intervals $A=[p_1,p_2]$ and $B=[p_3,p_4]$ of sizes $0.28$ and $0.30$, the full boundaries $C=2$ and $D=3$, and the rest $O$ of boundary 1. The set $O$ consists of two intervals of sizes $0.19$ and $0.23$. (In the rest of this section the letter $C$ means this party; the boundary slice is always called ``the slice $C$''.) Table~\ref{tab} gives the entropies of all 15 sets, found by the minimum in Lemma~\ref{hrt} over curves with words of length at most four.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{l|l|r||l|l|r}
+$J$ & minimum & $S_J$ & $J$ & minimum & $S_J$\\\hline
+$A$ & $F(0.28)$ & $-2.5020$ & $AD$ & $F(0.28)+L_3$ & $-0.7102$\\
+$B$ & $F(0.30)$ & $-2.3575$ & $BD$ & $F(0.30)+L_3$ & $-0.5658$\\
+$AB$ & $F(0.28)+F(0.30)$ & $-4.8595$ & $ABD$ & $F(0.19)+F(0.23)+L_2$ & $-3.9314$\\
+$C$ & $L_2$ & $2.2794$ & $CD$ & $L_1$ & $2.5292$\\
+$AC$ & $F(0.28)+L_2$ & $-0.2226$ & $ACD$ & $F(0.72)$ & $-0.3745$\\
+$BC$ & $F(0.30)+L_2$ & $-0.0782$ & $BCD$ & $F(0.70)$ & $-0.4458$\\
+$ABC$ & $F(0.19)+F(0.23)+L_3$ & $-4.4191$ & $ABCD$ & $F(0.19)+F(0.23)$ & $-6.2108$\\
+$D$ & $L_3$ & $1.7918$ & & &
+\end{tabular}
+\caption{Regularised entropies in the example. The cutoff terms $\kappa$ are not included: $2\kappa$ is to be added if $J$ contains exactly one of $A$ and $B$, and $4\kappa$ if it contains both.}\label{tab}
+\end{table}
+
+For instance $S_{AB}+S_{AC}+S_{BC}-S_A-S_B-S_C-S_{ABC}=1.8389\ge0$. The minimising geodesics of $ACD$ and of $BCD$ cross on the surface $X_L$. All others are disjoint or equal.
+
+\emph{The graph.} Take $I_{p_i}=[p_i-0.02,\,p_i+0.02]$. By (\ref{e}) this gives $\kappa=e(p_i)=4.6054$ for all $i$. Nine geodesics are used. They cut the surface into cells. After the two cells of $O$ have been identified the graph has eleven vertices and thirteen edges. Figure~\ref{fig:graph} shows it. The weights were found by numerical integration of (\ref{w}), with an error of about $10^{-4}$. For each of the nine curves the sum of its weights agrees with (\ref{wc}) to this accuracy, and the fifteen minimum cuts agree with Table~\ref{tab} plus cutoff terms to the same accuracy. For example the minimum cut for $ACD$ consists of the edges $v_1v_2$, $v_1v_5$, $v_3v_4$, with weight $3.405+3.284+2.147=8.836=S_{ACD}+2\kappa$. If the weight of each curve is spread evenly over its segments instead, the minimum cuts are wrong by up to $0.48$. So the weights carry information beyond the lengths. They depend on the choice of the slice $C$ away from the points $p_i$. The minimum cuts do not.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=1.25,every node/.style={font=\small},t/.style={circle,draw,fill=gray!20,inner sep=2pt,minimum size=16pt},v/.style={circle,draw,inner sep=1pt,minimum size=15pt},w/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\node[t] (A) at (-4.4,0) {$A$};\node[t] (B) at (4.4,0) {$B$};
+\node[v] (v1) at (-2.4,0) {$v_1$};\node[v] (v4) at (2.4,0) {$v_4$};
+\node[v] (v2) at (0,1.35) {$v_2$};\node[v] (v5) at (0,-2.5) {$v_5$};\node[v] (v3) at (0,0) {$v_3$};
+\node[v] (v6) at (0,-1.25) {$v_6$};
+\node[t] (C) at (-1.4,-1.25) {$C$};\node[t] (D) at (1.4,-1.25) {$D$};
+\node[t] (O1) at (0,2.7) {$O$};\node[t] (O2) at (0,-3.8) {$O$};
+\draw (A)--node[w]{6.709}(v1);\draw (B)--node[w]{6.853}(v4);\draw (O1)--node[w]{6.301}(v2);\draw (O2)--node[w]{5.910}(v5);
+\draw (v1)--node[w]{3.405}(v2);\draw (v2)--node[w]{3.419}(v4);\draw (v1)--node[w]{2.053}(v3);\draw (v3)--node[w]{2.147}(v4);
+\draw (v3)--node[w]{2.529}(v6);\draw (v6)--node[w]{2.279}(C);\draw (v6)--node[w]{1.792}(D);
+\draw (v1) to[bend right=38] node[w]{3.284}(v5);\draw (v4) to[bend left=38] node[w]{3.294}(v5);
+\end{tikzpicture}
+\caption{The graph of the example. The two vertices $O$ are one vertex of the graph. Its fifteen minimum cuts are the fifteen entropies of Table~\ref{tab} with cutoff terms.}\label{fig:graph}
+\end{figure}
+
+\section{Matter in three dimensions}\label{matter}
+Theorem~\ref{main} and its proof do not use this section. Here we state what the proof needs in general. Then we show that three-dimensional spacetimes with matter have these properties under assumptions that are listed as (M1) to (M4) in Section~\ref{assume}. We do not prove these assumptions.
+
+\subsection{What the proof needs}
+Let $\Sigma$ and $\Ga$ be as in Section~\ref{setting}, and let $M$ be a spacetime with space slice $\Sigma$, with a boundary slice $C$ and parties $A_1,\dots,A_N,O$. Take \emph{any} complete hyperbolic structure $X$ on $\Sigma$ without cusps, for example a fixed simple one. Identify the lift of $C$ to the universal cover equivariantly with the set $\Om\subset S^1$ of $X$. The geometry of $X$ has nothing to do with that of $M$. We assume:
+\begin{itemize}\itemsep1pt
+\item[(H1)] There is a real function $L(p,q)=L(q,p)$ on pairs of different points of $\Om$ that is continuous and satisfies $L(gp,gq)=L(p,q)$ for $g\in\Ga$.
+\item[(H2)] For cyclically ordered points $a,b,c,d\in\Om$ we have $L(a,c)+L(b,d)\ge L(b,c)+L(a,d)$.
+\item[(H3)] $S_J=\min\{L(b):b\sim J\}$ for all $J$, and the minimum is attained. Here $L(b)$ is the sum over the components. For an arc $L(c)=L(p,q)$, and for a closed curve of class $g$
+\begin{equation}\label{lim}
+L(c)=L(g):=\lim_{k\to\infty}\tfrac1k L(p,g^kp)\qquad(p\in\Om).
+\end{equation}
+\end{itemize}
+We show in the proof that the limit exists, does not depend on $p$, and is not negative. (H2) is strong subadditivity for boundary intervals in the universal cover.
+
+\begin{theorem}\label{gen}
+Assume {\rm(H1)--(H3)}. Choose disjoint intervals $I_p$ around the lifts of the entangling points as in Section~\ref{proof}, and define $e(p)$ by {\rm(\ref{e})}. Then there is a finite graph as in Theorem~\ref{main}, with $\kappa_i=e(p_i)$. So the entropies with these cutoff terms, and the regularised entropies if the cutoff terms cancel, satisfy all linear inequalities that hold for static states.
+\end{theorem}
+\begin{proof}
+We go through Section~\ref{proof} and give the changes.
+
+\emph{The measure.} The set $\Om$ is dense in $S^1$. For half-open boxes with corners in $\Om$ define $\mu$ by (\ref{box}). By (H2) it is not negative, and it is additive if a box is divided at a point of $\Om$. By (H1) a box can be approximated from inside by closed boxes and from outside by open boxes with corners in $\Om$, with an arbitrarily small change of $\mu$. So $\mu$ extends to a measure on $\cG$ that is finite on compact sets. It is invariant under $\Ga$. By continuity (N1) holds for all points $s\in\Om$. For $s\notin\Om$ it may fail, and (N2) may fail as well.
+
+\emph{Lemma~\ref{six}.} Part (a) holds with the same proof. Instead of (b) we show: the limit in (\ref{lim}) exists, and it is the $\mu_0$-measure of the pairs linked with $(g^-,g^+)$ modulo $g$. Let $p\in\Om$ lie in the open arc from $g^-$ to $g^+$, and let $F=[g^+,g^-]$ be the closed arc on the other side. First, $\mu([p,gp]\times\{g^\pm\})=0$. The sets $g^{-j}[p,gp]\times\{g^+\}$ with $j=0,1,2,\dots$ have the same measure, overlap only in sets of measure zero, and lie in the compact subset $[g^-,gp]\times\{g^+\}$ of $\cG$. So their measure is zero. For $g^-$ take $j=0,-1,-2,\dots$ Next, choose a small interval $I_p$ around $p$ whose translates are disjoint, and let $\mu_p$ be $\mu$ without the pairs that lie in one translate of $I_p$. Part (a) gives
+\[ L(p,g^kp)+2e(p)=\mu_p\{\text{pairs linked with }(p,g^kp)\}. \]
+Such a pair has one point in $[p,g^kp]$, which is a union of $k$ translates of $[p,gp]$. If the other point is in $F$, we get the mass $k\,\mu([p,gp]\times F)$. If it is in $(g^kp,g^+)$, we get by invariance
+\[ \sum_{i=1}^k\mu_p\big([p,gp]\times(g^ip,g^+)\big). \]
+The terms are finite and decrease, and they tend to zero, since the sets decrease to the empty set. So the sum is $o(k)$. The same is true for the other points in $(g^-,p)$. So $\frac1kL(p,g^kp)\to\mu([p,gp]\times F)$. By the argument in Lemma~\ref{six}(b) this is the measure of the pairs linked with $(g^-,g^+)$ modulo $g$, and none of these is small. In particular $L(g)\ge0$. For points $p$ in the other arc the limit is the same, since it is again this measure.
+
+\emph{Minimal multicurves.} Since $L(g)\ge0$, parallel closed components can be removed in pairs without increasing $L(b)$. So the $b_J$ can be chosen without them. This part of Lemma~\ref{hrt} is all that is needed besides (H3).
+
+\emph{The weights.} Now the geodesics of $H^2$ through a crossing point $z$ of the drawing may have positive $\mu$-measure. The same is true for a geodesic of the drawing itself. We replace every such geodesic $\eta$ by two curves with weight $\frac12$ each. They have the same ends as $\eta$, follow $\eta$ closely on the left and on the right side, and avoid the crossing points. They cross every lift of a geodesic of the drawing once if it is linked with $\eta$, and otherwise not at all. For the weights $w(e)$ this means the following. A geodesic that crosses the lift of $e$ in the interior counts with weight one. A geodesic that passes through an end point of it, and does not contain it, counts with weight $\frac12$. With this rule (\ref{wc}) holds: if $\eta$ passes through a crossing point of a component $c$, then the two segments of $c$ at this point get $\frac12$ each. Geodesics that have an end in common with a lift of an arc have measure zero, by (N1) for points of $\Om$. Geodesics that end at $g^\pm$ are not linked with $(g^-,g^+)$ and do not cross this geodesic.
+
+\emph{No cut is cheaper.} Step 1 uses (N1) only for $p\in\Om$. For Step 2 choose the two curves for a geodesic $\eta$ through $z$ such that they avoid a disc around $z$. The discs of radius $\delta$ in Step 2 are then not met by them for small $\delta$. The other geodesics that meet the disc of radius $\delta$ around $z$, but do not pass through $z$, have a measure that tends to zero, because these sets decrease to the empty set. So again the mass increases by $o(1)$ only. Step 3 holds for each of the two curves, since they have the same ends as $\eta$. The rest is unchanged.
+\end{proof}
+
+In vacuum (H1) and (H2) follow from (\ref{L}) and (\ref{lam}), and (H3) is Lemma~\ref{hrt}. So Theorem~\ref{main} is the special case in which the assumptions are proved.
+
+\subsection{Three-dimensional spacetimes with matter: the assumptions}\label{assume}
+Let $M$ be a three-dimensional spacetime with asymptotically anti-de Sitter boundary, and let $\tilde M$ be its universal cover and $\tilde C$ the lift of $C$. In this section all slices are smooth and spacelike, up to the boundary. A \emph{slice through $C$} is a Cauchy slice with boundary exactly $C$, so it contains all of $C$. The same words are used for $\tilde C$ in $\tilde M$. Lengths of curves that end on the boundary are regularised at the end points, with cutoffs that are invariant under $\Ga$. We define
+\begin{equation}\label{sup}
+L(p,q)=\sup_{\tilde\Sigma}\ d_{\tilde\Sigma}(p,q),\qquad p\ne q\in\tilde C ,
+\end{equation}
+where $\tilde\Sigma$ runs over all slices through $\tilde C$, also those that are not invariant under $\Ga$, and $d_{\tilde\Sigma}(p,q)$ is the least regularised length of a curve in $\tilde\Sigma$ from $p$ to $q$.
+
+We assume the following. These assumptions are \emph{not} proved here.
+\begin{itemize}\itemsep2pt
+\item[(M1)] $M$ is globally hyperbolic in the sense of anti-de Sitter space with a regular conformal boundary, its slices are surfaces $\Sigma$ as above, and the Ricci tensor satisfies $\mathrm{Ric}(k,k)\ge0$ for all null vectors $k$ (null energy condition). The HRT curve of $J$ lies on a slice through $C$. For each $J$ there is a slice $\Sigma_J$ through $C$ such that $S_J$ is the least length of the curves in $\Sigma_J$ that bound a region with $J$. (``HRT is equal to maximin, over slices that contain all of $C$''.)
+\item[(M2)] (Slices can be kept away from singularities.) There is a $\Ga$-invariant closed set $K\subset\tilde M$ that is compact modulo $\Ga$ after the boundary has been added, such that for every slice $\tilde\Sigma$ through $\tilde C$ there is a slice $\tilde\Sigma'\subset K$ through $\tilde C$ with $d_{\tilde\Sigma'}(p,q)\ge d_{\tilde\Sigma}(p,q)$ for all $p,q$.
+\item[(M3)] (A version of Wall's Theorem 17~\cite{W} for homotopy classes of arcs.) Let $N$ be a finite cover of $M$, $C_N$ the lift of $C$, and $\beta_1,\beta_2$ disjoint simple arcs in a slice of $N$ with four different ends on $C_N$. Then there is a slice through $C_N$ on which least curves in the homotopy classes of $\beta_1$ and of $\beta_2$, with fixed ends, exist and are extremal curves of $N$.
+\item[(M4)] (Short distances.) $L(u,v)=f(u,v)+c(u)+c(v)+o(1)$ for $v\to u$, uniformly on compact sets, where $c$ is continuous and $f(u,v)=2\log|u-v|$ in a coordinate on $\tilde C$.
+\end{itemize}
+\emph{Remarks.} (M1) is what Wall's maximin construction gives if it is used with slices through $C$. (M2) holds with a compact region of slices if there are no horizons, and Wall discusses it for singularities of Kasner type (\cite{W}, Theorems 10 and 11). About (M3): Wall's Theorem 17 says that for two boundary regions, one inside the other or disjoint, there is one slice on which the two surfaces homologous to them are both least and extremal. (M3) is not a special case of it. An arc $\beta_i$ may join two different boundary circles of $N$, and then it does not bound a region; the homotopy class is fixed and not the homology class; the slice has to contain all of $C_N$; and it has to be smooth and spacelike. We expect that his proof can be changed accordingly. The cover $N$ has compact slices and satisfies the null energy condition. Two least curves that cross have lifts that are not linked, so they cross an even number of times and bound a disc with two corners in the universal cover. If the two sides of this disc are exchanged, the classes and the total length do not change, but there are corners. This is a contradiction, so the two curves are disjoint. Wall assumes in his proof that stable maximin surfaces exist. This is a part of (M3) as well. (M4) is the usual behaviour near the boundary.
+
+\begin{theorem}\label{mat}
+Assume {\rm(M1)--(M4)}. Then $L$ satisfies {\rm(H1)--(H3)}. So the statements of Theorem~\ref{main} and Corollary~\ref{cor} hold for $M$.
+\end{theorem}
+In particular strong subadditivity in the universal cover, which is (H2), is not an extra assumption. That it should hold for all pairs of end points in the cover was pointed out by Czech and Dong~\cite{CD}. The constants $\kappa_i$ can take all sufficiently large values, since $e(p)\to\infty$ by (M4). We now prove the theorem.
+
+\subsection{A focusing lemma}
+\begin{lemma}\label{focus}
+Let $e$ be an extremal curve in $\tilde M$ from $p$ to $q$ in $\tilde C$ that lies on a slice $\Sigma_0$ through $\tilde C$. Then every slice $\tilde\Sigma$ through $\tilde C$ contains a curve from $p$ to $q$ that is not longer than $e$. So $L(p,q)\le|e|$.
+\end{lemma}
+\begin{proof}
+Let $\bar e$ be $e$ with its ends. It is compact in $\tilde M$ with its boundary. So $P=J^+(\bar e)\cup J^-(\bar e)$ is closed and meets $\tilde\Sigma$ in a compact set. The curve $e$ cuts the simply connected surface $\Sigma_0$ into two sides $U$ and $U'$.
+
+\emph{The two sides of $\tilde\Sigma$.} Let $x\in\tilde\Sigma\sm P$ be in the future of $\Sigma_0$ or on it. The set $J^-(x)\cap\Sigma_0$ is connected: move the points of $J^-(x)$ above $\Sigma_0$ down to $\Sigma_0$ along a timelike flow; they stay in $J^-(x)$. It does not meet $\bar e$. So it lies in $U$ or in $U'$, and $x$ lies in the domain of dependence $D(U)$ or $D(U')$. The same holds in the past. So $\tilde\Sigma\sm P$ is the union of two disjoint open sets $V\subset D(U)$ and $V'\subset D(U')$. They contain neighbourhoods of the two open boundary arcs between $p$ and $q$, since $\Sigma_0$ is acausal. Let $F$ be the frontier of $V$ in $\tilde\Sigma$ together with $p$ and $q$. This closed set separates the two boundary arcs in the disc $\tilde\Sigma$. So one connected component of $F$ contains $p$ and $q$.
+
+\emph{Points of $F$.} Let $z\in F$, $z\notin\bar e$. Then $z\in P$, because otherwise $z$ would lie in $V$ or $V'$, which are open and disjoint. Also $z$ is a limit of points outside of $P$. So $z$ is on the boundary of $J^+(\bar e)$ or of $J^-(\bar e)$; say the first. Then there is a null geodesic from a point $y$ of $\bar e$ to $z$ in the boundary of $J^+(\bar e)$. If $y$ is not an end point, the null geodesic is orthogonal to $e$ and has no focal point before $z$. It leaves $e$ on the side of $U$: the points of $\Sigma_0$ in the open past of $z$ are in the past of points of $V$ near $z$, so they lie in $U$; if the geodesic would start towards $U'$, some of these points would be in $U'$.
+
+The case $y=p$ does not occur. In a conformal metric that is regular at the boundary, $e$ is orthogonal to the boundary at $p$. Consider the point at distance $r$ along a null direction that has the angle $\theta<\frac\pi2$ with $e$. Its squared interval to the point of $e$ at distance $s$ from $p$ is $-2rs\cos\theta+s^2$ to leading order, which is negative for small $s$. So the null geodesic is in the interior of $J^+(\bar e)$ and not on the boundary. Null geodesics with $\theta=\frac\pi2$ stay in the boundary of $\tilde M$, and there they meet $\tilde\Sigma$ only in $p$.
+
+\emph{Length.} Let $k(s)$ be the null normal of $e$ at the point with arc length $s$ that points to the side $U$ and to the future, and let $G(s,t)$ be the point at parameter $t$ on its null geodesic. Let $\tilde\Sigma$ be the zero set of a function $h$ with timelike gradient. Then $\partial_th(G(s,t))\ne0$, because no null vector is tangent to $\tilde\Sigma$. So $h(G(s,t))=0$ has locally a unique smooth solution $t(s)$. We put $\Phi(s)=G(s,t(s))$. The derivative of $\Phi$ is a multiple of $k$ plus the connecting vector of the congruence, which is orthogonal to $k$. So $|\Phi'(s)|=j$, where $j$ is the width of the congruence, whatever $t(s)$ is. It satisfies
+\begin{equation}\label{ray}
+\frac{d^2j}{dt^2}=-\mathrm{Ric}(k,k)\,j\le0,\qquad j=1,\quad \frac{dj}{dt}=0\ \text{ at }t=0,
+\end{equation}
+since $e$ is extremal. So $0\le j\le1$ up to the first focal point. The same is true for the null normals to the past. A point $s$ of $e$ gives at most one point of $F$: its null geodesic to the future and the one to the past meet the acausal surface $\tilde\Sigma$ in at most one point together. So the length of $F$ is at most $\int j\,ds\le|e|$. A connected closed set of finite length contains a curve of at most this length between any two of its points. This is the curve we want.
+
+\emph{Cutoffs.} Near $p$ both slices contain $\tilde C$, and $e$ is orthogonal to the boundary. All slices are smooth and spacelike up to the boundary. So near $p$, in a conformal metric that is regular at the boundary, the point $\Phi(s)$ lies at a distance $O(z)$ from the point $s$ of $e$ with depth $z$, along a null normal of $e$, whose component in the direction of the depth is $O(z)$. So the two depths differ by $O(z^2)$, a relative error that tends to zero. The regularised lengths are logarithms of the cutoff, so the comparison holds for them.
+\end{proof}
+
+\subsection{Strong subadditivity and continuity in the universal cover}
+\emph{Proof of} (H2). Let $a,b,c,d\in\tilde C$ be in cyclic order. Take a hyperbolic structure $X$ on $\Sigma$ as in Section~\ref{matter}.1, and let $\beta_1,\beta_2$ be the geodesics of $H^2$ with ends $(b,c)$ and $(a,d)$. They are disjoint. They are compact in $H^2\cup\Om$, where $\Ga$ acts properly. So there are only finitely many $g\ne1$ in $\Ga$ such that $g\beta_i$ meets $\beta_j$ for some $i,j$ (ends included). The group $\Ga$ is free, hence residually finite: it has a normal subgroup $\Ga'$ of finite index that contains none of these $g$. In the finite cover $N=\tilde M/\Ga'$ the images of $\beta_1$ and $\beta_2$ are disjoint simple arcs with four different ends. By (M3) there is a slice through $C_N$ on which least curves in their classes are extremal. Let $\Sigma^*$ be the lift of this slice to $\tilde M$, $d^*=d_{\Sigma^*}$, and let $e_1$, $e_2$ be the lifts of the curves with ends $b,c$ and $a,d$. A curve in $\Sigma^*$ from $b$ to $c$ projects to the class of $\beta_1$. So $d^*(b,c)=|e_1|$, and $L(b,c)\ge|e_1|$ by (\ref{sup}). By Lemma~\ref{focus}, $L(b,c)\le|e_1|$. So $L(b,c)=d^*(b,c)$, and in the same way $L(a,d)=d^*(a,d)$. A least curve in $\Sigma^*$ from $a$ to $c$ meets a least curve from $b$ to $d$, since $a,c$ and $b,d$ separate each other on the circle. Exchange the pieces at a common point. This gives curves from $b$ to $c$ and from $a$ to $d$. So
+\[ L(a,c)+L(b,d)\ \ge\ d^*(a,c)+d^*(b,d)\ \ge\ d^*(b,c)+d^*(a,d)\ =\ L(b,c)+L(a,d) . \]
+This also shows that $L$ is finite. The finite cover is necessary here. On $M$ itself $\beta_1$ may cross its own translates, and then its least curve need not be extremal. \qed
+
+\emph{Proof of} (H1). Symmetry and invariance are clear from (\ref{sup}). For continuity let $a,b$ be close and $c$ away from them, with $a,b,c$ in cyclic order. Take $d$ at distance $\eta$ before $a$, and $d'$ at distance $\eta$ after $b$. By (H2) for $a,b,c,d$ and for $a,b,d',c$
+\[ L(b,d')-L(a,d')\ \le\ L(b,c)-L(a,c)\ \le\ L(b,d)-L(a,d) . \]
+By (M4) both bounds are $c(b)-c(a)+o(1)$ if first $b\to a$ and then $\eta\to0$. So $L(b,c)\to L(a,c)$, uniformly in $c$ away from $a$. With the symmetry of $L$ this gives continuity in both points. \qed
+
+\subsection{The entropies}
+By the proof of Theorem~\ref{gen}, which uses only (H1) and (H2) at this place, the limit $L(g)$ in (\ref{lim}) exists.
+
+\begin{lemma}\label{closed}
+Let $c$ be a closed extremal curve of class $g\neq1$ on a slice through $C$, with $g$ primitive. Then $L(g)\le|c|$.
+\end{lemma}
+\begin{proof}
+Let $\Sigma_0$ be the lift of the slice and $\tilde c\subset\Sigma_0$ the lift of $c$ that is invariant under $g$. The image of $K$ in $M$ is compact, so a Cauchy time function $\tau$ of $M$ is bounded on it. We enlarge $K$ and take $K=\{t_1\le\tau\le t_2\}$ with $\Sigma_0\subset K$. Then (M2) stays true. We use the $\Ga$-invariant timelike flow orthogonal to the level sets of $\tau$; near the boundary we choose $\tau$ such that the flow preserves the depth. Let $\tilde\Sigma\subset K$ be a slice through $\tilde C$. The flow gives a homeomorphism from $\Sigma_0$ to $\tilde\Sigma$.
+
+\emph{Two paths.} Let $\beta$ be the lift of a simple arc of the annulus $\Sigma_0/\langle g\rangle$ that joins its two sides, with ends $p,r\in\tilde C$. Its translates under $g$ are disjoint. Let $\beta'$ and $(g^k\beta)'$ be the images of $\beta$ and $g^k\beta$ in $\tilde\Sigma$. The movement in time gives a negative term in the length, and the space metric is bounded on the compact part of $K$ that the flow lines through $\beta$ fill. So the regularised length of $\beta'$ is at most a number $\La_0$ which does not depend on $\tilde\Sigma$. The same number serves for $(g^k\beta)'$, since this is $g^k$ applied to the image of $\beta$ in the slice $g^{-k}\tilde\Sigma\subset K$.
+
+\emph{The set $F$.} Let $c_0$ be one period of $\tilde c$, and $Z=(J^+(c_0)\cup J^-(c_0))\cap K$. This set is compact, because $K$ lies between two Cauchy surfaces, and it does not meet $\tilde C$, because $\Sigma_0$ is acausal. Define $F\subset\tilde\Sigma$ as in Lemma~\ref{focus}, with $\tilde c$ instead of $e$. It lies in the union of the sets $g^iZ$, $i\in\mathbb Z$. So $F$ comes close to the circle at infinity only at $g^\pm$, and it separates the two open arcs of this circle between $g^-$ and $g^+$. By (\ref{ray}) the part of $F$ that comes from an interval of $\tilde c$ is not longer than this interval.
+
+\emph{Counting.} Let $D$ be the closed part of $\Sigma_0$, with its circle at infinity, between $\beta$ and $g\beta$. The sets $g^mD$ cover everything except $g^\pm$. The flow projects $Z$ to a compact subset of $\Sigma_0\cup S^1$ that does not contain $g^\pm$, so this set is covered by the $g^mD$ with $|m|\le A$, for some $A$. Let $Q\subset\tilde\Sigma$ be the quadrilateral bounded by $\beta'$, $(g^k\beta)'$ and the arcs of the circle at infinity from $p$ to $g^kp$ and from $r$ to $g^kr$. It comes from the $g^mD$ with $0\le m<k$. So $g^iZ$ can meet $Q$ only if $-A-1\le i\le k+A$, and $F\cap Q$ comes from a part of $\tilde c$ of length at most $(k+2A+2)|c|$. The set $F\cap Q$ is compact, does not meet the two arcs at infinity, and separates them in $Q$. So a component of it meets both $\beta'$ and $(g^k\beta)'$, and it contains a curve between them of at most this length. Together with parts of the two paths
+\[ d_{\tilde\Sigma}(p,g^kp)\le(k+2A+2)|c|+2\La_0 , \]
+if $\La_0$ is chosen large enough also for the parts of $\beta'$ from an end to a point of $F$. This is possible, since $J^\pm(\tilde c)$ is closed and does not contain $p$ and $r$. By (M2) the same bound holds for $L(p,g^kp)$. Divide by $k$.
+\end{proof}
+
+\emph{Proof of} (H3). \emph{$S_J\ge L(b)$ for some $b\sim J$.} Let $\gamma$ be the HRT curve. By (M1) it lies on a slice through $C$. Contractible closed components can be left out. The rest is a multicurve $b\sim J$. An arc of $\gamma$ with lifted ends $p,q$ has length at least $L(p,q)$ by Lemma~\ref{focus}. A closed component of class $g$ has length at least $L(g)$ by Lemma~\ref{closed}. So $S_J\ge L(b)$.
+
+\emph{$S_J\le L(b)$ for all $b\sim J$.} Let $\Sigma_J$ be the slice in (M1). Its lift is a slice through $\tilde C$. So a least curve in it from $p$ to $q$ has at most the length $L(p,q)$. Let $\ell$ be the least length of a closed curve of class $g$ in $\Sigma_J$. Cut a least curve from $p$ to $g^kp$ in the lift at a fixed cutoff near the ends and close it. In the annulus $\tilde\Sigma_J/\langle g\rangle$ this is a closed curve of class $g^k$. Resolve its crossings. This gives simple closed curves that are contractible or have the class $g$ or $g^{-1}$, and at least $k$ of them are not contractible. So $k\ell\le L(p,g^kp)+O(1)$, and $\ell\le L(g)$. Now replace every component of $b$ by a least curve in $\Sigma_J$ with the same ends and class, or of the same class. The total length is at most $L(b)$. These curves may cross, but modulo 2 they bound a region together with $J$, and the boundary of this region is not longer. By (M1) $S_J$ is not larger than this length.
+
+Both parts together show that the minimum is attained and equal to $S_J$. This proves Theorem~\ref{mat}.\qed
+
+\section{Limits of the result and open questions}\label{open}
+\begin{itemize}\itemsep2pt
+\item In four or more bulk dimensions the question is open. There an extremal surface is not determined by finitely many end points in general. Whether two surfaces cross is not decided by such data, and there is no analogue of (\ref{box}).
+\item We do not treat extremal or massless ends, cusps, conical defects, non-orientable slices, or regions behind the inner horizon. The holonomies $\rho_L$ and $\rho_R$ must both be those of surfaces without cusps, with the same marking and orientation.
+\item Theorem~\ref{main} is about the leading term of the entropy. Quantum corrections are not included.
+\item For three-dimensional spacetimes with matter the assumptions (M1) to (M4) are not derived here. The most important open point in them is the existence of regular maximin slices with stable minimal curves.
+\end{itemize}
+
+\section{Programs}
+The programs do not enter the proof. They are in the repository of this paper:
+\begin{center}\texttt{https://github.com/arhancanli/quantavane-covariant-entropy-graphs}\end{center}
+\begin{itemize}\itemsep2pt
+\item \texttt{graph\_theorem\_test.py} tests the statement of Sections~\ref{graph} and~\ref{low} with whole numbers. The measure $\mu_0$ is replaced by a finite sum of geodesics of the surface with whole numbers as weights. For random regions on a disc, an annulus, a sphere with three holes and a torus with one hole, the program compares for every $J$ the minimum over multicurves, found by enumeration of curves up to a fixed word length, with the minimum cut of the graph. There are two controls. In the first, the order of the cells along each geodesic is changed at random. On the sphere with three holes this changes a minimum cut only seldom. In the second, each geodesic goes directly from its first cell to its last one. With the second control the two numbers differ in part of the cases on every surface, as they should.
+\item \texttt{rotating\_wormhole.py} computes the entropies, the graph and the minimum cuts of Section~\ref{example}.
+\end{itemize}
+
+\section*{Use of artificial intelligence}
+Artificial intelligence was used for assistance. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed.
+
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{ABH} S.~{\AA}minneborg, I.~Bengtsson, D.~Brill, S.~Holst, P.~Peld\'an, Black holes and wormholes in 2+1 dimensions, Class.\ Quantum Grav.\ 15 (1998) 627--644, arXiv:gr-qc/9707036.
+\bibitem{BHTZ} M.~Ba\~nados, M.~Henneaux, C.~Teitelboim, J.~Zanelli, Geometry of the 2+1 black hole, Phys.\ Rev.\ D 48 (1993) 1506--1525, arXiv:gr-qc/9302012.
+\bibitem{BTZ} M.~Ba\~nados, C.~Teitelboim, J.~Zanelli, The black hole in three-dimensional space-time, Phys.\ Rev.\ Lett.\ 69 (1992) 1849--1851, arXiv:hep-th/9204099.
+\bibitem{BKS} F.~Bonsante, K.~Krasnov, J.-M.~Schlenker, Multi-black holes and earthquakes on Riemann surfaces with boundaries, Int.\ Math.\ Res.\ Not.\ 2011 (2011) 487--552, arXiv:math/0610429.
+\bibitem{BM} N.~Bao, M.~Mezei, On the entropy cone for large regions at late times, arXiv:1811.00019.
+\bibitem{BNOSSW} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully, M.~Walter, The holographic entropy cone, JHEP 09 (2015) 130, arXiv:1505.07839.
+\bibitem{B1} T.~Barbot, Causal properties of AdS-isometry groups I: Causal actions and limit sets, Adv.\ Theor.\ Math.\ Phys.\ 12 (2008) 1--66, arXiv:math/0509552.
+\bibitem{B2} T.~Barbot, Causal properties of AdS-isometry groups II: BTZ multi black-holes, arXiv:math/0510065.
+\bibitem{Bon} F.~Bonahon, The geometry of Teichm\"uller space via geodesic currents, Invent.\ Math.\ 92 (1988) 139--162.
+\bibitem{CD} B.~Czech, X.~Dong, Holographic entropy cone with time dependence in two dimensions, JHEP 10 (2019) 177, arXiv:1905.03787.
+\bibitem{CLMS} B.~Czech, L.~Lamprou, S.~McCandlish, J.~Sully, Integral geometry and holography, arXiv:1505.05515.
+\bibitem{COW} B.~Czech, Y.~D.~Olivas, Z.~Wang, Holographic integral geometry with time dependence, JHEP 12 (2020) 063, arXiv:1905.07413.
+\bibitem{Gl1} O.~Glorieux, Counting closed geodesics in globally hyperbolic maximal compact AdS 3-manifolds, arXiv:1503.09067.
+\bibitem{GGHH1} B.~Grado-White, G.~Grimaldi, M.~Headrick, V.~E.~Hubeny, Testing holographic entropy inequalities in 2+1 dimensions, JHEP 01 (2025) 065, arXiv:2407.07165.
+\bibitem{GGHH2} B.~Grado-White, G.~Grimaldi, M.~Headrick, V.~E.~Hubeny, Minimax surfaces and the holographic entropy cone, JHEP 05 (2025) 104, arXiv:2502.09894.
+\bibitem{GH} G.~Grimaldi, M.~Headrick, Holographic entropy inequalities \& typical states, arXiv:2610.33905.
+\bibitem{HHM} P.~Hayden, M.~Headrick, A.~Maloney, Holographic mutual information is monogamous, Phys.\ Rev.\ D 87 (2013) 046003, arXiv:1107.2940.
+\bibitem{HHLR} M.~Headrick, V.~E.~Hubeny, A.~Lawrence, M.~Rangamani, Causality \& holographic entanglement entropy, JHEP 12 (2014) 162, arXiv:1408.6300.
+\bibitem{HRT} V.~E.~Hubeny, M.~Rangamani, T.~Takayanagi, A covariant holographic entanglement entropy proposal, JHEP 07 (2007) 062, arXiv:0705.0016.
+\bibitem{MT} D.~Mart\'inez-Granado, D.~P.~Thurston, Lengths as intersections on surfaces, arXiv:2605.04031.
+\bibitem{Max} H.~Maxfield, Entanglement entropy in three dimensional gravity, JHEP 04 (2015) 031, arXiv:1412.0687.
+\bibitem{M} G.~Mess, Lorentz spacetimes of constant curvature, arXiv:0706.1570.
+\bibitem{Ou} C.~Ouyang, High energy harmonic maps and degeneration of minimal surfaces, arXiv:1910.06999.
+\bibitem{RW} M.~Rota, S.~J.~Weinberg, Maximin is not enough, Phys.\ Rev.\ D 97 (2018) 086013, arXiv:1712.10004.
+\bibitem{RT} S.~Ryu, T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, Phys.\ Rev.\ Lett.\ 96 (2006) 181602, arXiv:hep-th/0603001.
+\bibitem{W} A.~C.~Wall, Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy, Class.\ Quantum Grav.\ 31 (2014) 225007, arXiv:1211.3494.
+\bibitem{ZC} J.~Zhang, B.~Chen, Kinematic space and wormholes, JHEP 01 (2017) 092, arXiv:1610.07134.
+\bibitem{Z} B.~Zhao, Graph models for covariant holographic entropy I, arXiv:2602.04888.
+\end{thebibliography}
+\end{document}

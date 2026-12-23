@@ -1,0 +1,42 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires the line "RESULT ALL CHECKS PASSED" in the whole output of a program
+# and stops if the program ends with an error or if the word FAILED or VIOLATION occurs.
+jobs:
+  graph_theorem:
+    name: Theorem 1 in whole numbers (cuts and curves on four surfaces)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy==2.5.4
+      - name: Minimum cuts against minimal curves, with two controls
+        run: ./run_and_check.sh python3 graph_theorem_test.py
+  example:
+    name: Rotating wormhole with three boundaries
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy==2.5.4
+      - name: Entropies, weights and minimum cuts
+        run: ./run_and_check.sh python3 rotating_wormhole.py
