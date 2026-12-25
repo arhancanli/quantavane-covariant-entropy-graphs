@@ -1,6 +1,6 @@
 # A graph model for the time-dependent holographic entropies of three-dimensional vacuum wormholes: a second proof
 
-**Arhan Canli** (Quantavane). Preprint, version 1.2, 24 December 2026 (version 1.0: 23 December 2026): [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.3, 26 December 2026 (version 1.0: 23 December 2026): [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 **Found first by Ansh Mishra and Aryan Senthilkumar.** The theorem below is in their public repository [anshM123/MAJOR](https://github.com/anshM123/MAJOR): on 15 November 2026 all inequalities with a contraction map, for arbitrary regions and every topology, and the static entropy cone when the parties are whole boundaries; on 28 November 2026 one finite graph for arbitrary regions with cutoffs, all static inequalities, and results with matter under assumptions. We did not know their work when version 1.0 was written. Our proof is separate, and this paper now presents it as a second proof. Please cite their work for the result.
 
@@ -19,6 +19,10 @@ In a static holographic spacetime the entropy of a boundary region is the area o
 - Three-dimensional spacetimes with matter are covered only under the assumptions (M1) to (M4) of Section 5. The most important one is the existence of regular maximin slices with stable minimal curves.
 - Extremal and massless ends, cusps, conical defects, non-orientable slices.
 - Quantum corrections. All statements are about the leading order in G.
+
+## Changes in version 1.3
+
+Version 1.3 (26 December 2026): one reference is added, a Lean 4 proof by Tianyu Chen of one inequality for wormholes with three boundaries ([Physics Commons, issue 6776](https://github.com/OpenRSI-Foundation/physics-commons/issues/6776), 24 December 2026). No theorem, proof, number or program is changed.
 
 ## Changes in version 1.2
 
